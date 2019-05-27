@@ -1,0 +1,56 @@
+Welcome to the RabbitMQPoc wiki!
+
+TESTE TÉCNICO
+
+Desenvolva um sistema de monitoração. Este sistema deve monitorar máquinas
+client para um administrador, visualizar o estado de conexão e aplicações
+instaladas. Ela deve ser formada por cinco componentes:
+ Database,
+ Client,
+ API
+ Processer
+ Web.
+Client
+Serviço Windows que deve enviar exatamente a cada minuto (00:01:00, 00:02:00,
+00:03:00, etc) o nome dá máquina, a data/hora UTC e a lista de aplicações
+instaladas.
+
+API
+Aplicação web que deve expor uma API com:
+ Método para receber as informações do Client e enfileirar para
+processamento em uma instância de RabbitMQ.
+ Método para consulta dos dados para o Dashboard descrito abaixo.
+Processer
+Serviço Windows que deve buscar as informações do RabbitMQ e inserir/atualizar
+as informações no banco de dados.
+
+Web
+Aplicação web com as seguintes páginas:
+ Login;
+ Cadastro;
+ Dashboard (área restrita).
+
+ITSingular | www.itsingular.com.br
+
+Copyright © 2018-2019 IT SINGULAR CONSULTOIRIA EM INFORMATICA LTDA.
+
+| Versão: 01.0.0 |
+
+Neste dashboard o usuário deve ser capaz de informar um tempo em minutos de
+comunicação das máquinas para considerá-las online. Baseado nesse valor, ele
+deve apresentar as seguintes informações:
+ Quantidade de máquinas online (que se comunicaram dentro do espaço
+de tempo limite)
+ Quantidade de máquinas em alerta (que se comunicaram dentro do
+espaço de tempo limite * 1.5)
+ Quantidade de máquinas offline (que se comunicaram a mais do que o
+espaço de tempo limite * 1.5)
+ Tabela com as top 10 máquinas que não se comunicam com o servidor a
+mais tempo
+ Tabela com as top 10 aplicações com menos ocorrências em máquinas
+Database
+Script SQL obedecendo aos seguintes requisitos:
+ Deve conter a criação do banco de dados;
+ Deve conter a criação das tabelas;
+ Stored procedures, caso existirem, não devem conter regras de negócio;
+ Geração mínima de dados para que a aplicação seja avaliada.
